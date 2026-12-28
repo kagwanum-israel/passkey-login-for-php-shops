@@ -1,0 +1,104 @@
+Passkey Shop automated test run: Sat Nov  7 10:39:54 EST 2026
+Target: http://localhost:8088
+
+== Public pages and input handling ==
+T01  Homepage loads                                                     PASS
+T02  Homepage shows 16 product cards                                    PASS
+T03  Unknown product returns 404                                        PASS
+T04  Unknown category returns 404                                       PASS
+T05  Search output is HTML-escaped (XSS)                                PASS
+T06  No raw script tag in search output                                 PASS
+T07  SQL injection text in search is treated as plain text              PASS
+T08  SQL injection in category slug returns 404                         PASS
+
+== Security headers and exposed files ==
+T09  Content-Security-Policy header present                             PASS
+T10  X-Frame-Options: DENY                                              PASS
+T11  X-Content-Type-Options: nosniff                                    PASS
+T12  No X-Powered-By header                                             PASS
+T13  Server header does not reveal the Apache version                   PASS
+T14  Not reachable from the web: /vendor/autoload.php                   PASS
+T15  Not reachable from the web: /config/database.php                   PASS
+T16  Not reachable from the web: /src/Auth.php                          PASS
+T17  Not reachable from the web: /database/schema.sql                   PASS
+T18  Not reachable from the web: /storage/logs/webauthn.log             PASS
+T19  Not reachable from the web: /composer.json                         PASS
+T20  Directory listing is disabled (/assets/)                           PASS
+
+== Authorization and CSRF (logged out) ==
+T21  Logged-out visitor redirected to login: /dashboard.php             PASS
+T22  Logged-out visitor redirected to login: /settings.php              PASS
+T23  Logged-out visitor redirected to login: /security.php              PASS
+T24  Logged-out visitor redirected to login: /cart.php                  PASS
+T25  Logged-out visitor redirected to login: /checkout.php              PASS
+T26  Logged-out visitor redirected to login: /orders.php                PASS
+T27  Logged-out visitor redirected to login: /order.php?id=1            PASS
+T28  POST /login.php without CSRF token is refused                      PASS
+T29  POST /register.php without CSRF token is refused                   PASS
+T30  POST /logout.php without CSRF token is refused                     PASS
+T31  Passkey API without CSRF token is refused                          PASS
+
+== Registration ==
+T32  Weak password is rejected                                          PASS
+T33  Mismatched passwords are rejected                                  PASS
+T34  Script tag in the name field is rejected                           PASS
+T35  Valid registration redirects to login                              PASS
+T36  Duplicate email is rejected                                        PASS
+T37  Password is stored as an Argon2id hash, not plain text             PASS
+
+== Password login and sessions ==
+T38  Wrong password gives a generic error                               PASS
+T39  Unknown email gives the same generic error                         PASS
+T40  SQL injection in the login form fails safely                       PASS
+T41  Correct login redirects to the dashboard                           PASS
+T42  Session cookie is HttpOnly                                         PASS
+T43  Session cookie is SameSite=Lax                                     PASS
+T44  Session ID changes at login (session fixation protection)          PASS
+T45  Dashboard shows the logged-in user                                 PASS
+
+== Cart, checkout and orders ==
+T46  Add to cart works                                                  PASS
+T47  Cart uses the database price, not a price sent by the browser      PASS
+T48  Quantity 999 is refused by the server                              PASS
+T49  Cart update without CSRF token is refused                          PASS
+T50  Too-short delivery address is rejected                             PASS
+T51  Valid checkout redirects to the order page                         PASS
+T52  Owner can open the order                                           PASS
+T53  Delivery address is HTML-escaped (stored XSS)                      PASS
+T54  No raw script tag on the order page                                PASS
+T55  Cart is empty after checkout                                       PASS
+T56  Stock was reduced by the quantity ordered                          PASS
+T57  Order total in the database matches the real price                 PASS
+
+== Order privacy ==
+T58  Second user can log in                                             PASS
+T59  Second user cannot open the first user's order                     PASS
+T60  Second user's order list does not show it                          PASS
+
+== Password change ==
+T61  Same account can log in on a second device                         PASS
+T62  Wrong current password is refused                                  PASS
+T63  Password change succeeds                                           PASS
+T64  Device that changed the password stays logged in                   PASS
+T65  Other device is logged out after the change                        PASS
+T66  Old password no longer works                                       PASS
+T67  New password works                                                 PASS
+
+== Login rate limiting ==
+T68  Account is locked after 5 failed attempts (even with the right password) PASS
+
+== Passkey API ==
+T69  Login options contain a challenge                                  PASS
+T70  Login options contain the relying party ID                         PASS
+T71  User verification is required                                      PASS
+T72  Every challenge is different                                       PASS
+T73  Registering a passkey requires login                               PASS
+T74  Forged passkey response is rejected                                PASS
+T75  A challenge cannot be used twice (replay protection)               PASS
+
+== Logout ==
+T76  Logout with a valid token succeeds                                 PASS
+T77  Dashboard is protected again after logout                          PASS
+
+------------------------------------------------------------------
+Passed: 77   Failed: 0
