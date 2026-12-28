@@ -18,7 +18,10 @@ Passwords can be guessed, reused and phished. A passkey keeps its private key on
 
 ## Screenshots
 
-[Add screenshots: homepage, login page with the passkey button, Security page with a passkey]
+<img width="1361" height="517" alt="passkey dashboard" src="https://github.com/user-attachments/assets/c3d8ea82-bfa8-4130-9455-94a605d0e151" />
+
+<img width="1363" height="568" alt="login page with passkey " src="https://github.com/user-attachments/assets/aba31880-cf25-4325-8b60-8e0f4c03a2fa" />
+
 
 ## Stack
 
@@ -86,8 +89,8 @@ docs/testing/  test plan and results
 
 ## License
 
-[Choose a license, for example MIT, and add a LICENSE file.]
+ MIT, 
 
 ## Contact
 
-[Your name, email or LinkedIn]. Open to integrating passkey login into existing shops.
+kagwanum israel, email address: kagwanumisrael@gmail.com . I'm Open to integrating passkey login into existing shops.
